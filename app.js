@@ -2,7 +2,18 @@
 const map = L.map('map').setView([42.7339, 25.4858], 7.5);
 
 // Добавяне на базова карта (светъл и изчистен дизайн от CartoDB)
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+
+const CARTO_KEYS = {
+    local: 'cb1_54lo_1_b8f969ae2b45e70037f02cc8',
+    prod: 'cb1_54lo_2_5e4965ffb7d9b89f9f48cca3'
+};
+
+const CARTO_KEY =
+    ['localhost', '127.0.0.1'].includes(location.hostname)
+        ? CARTO_KEYS.local
+        : CARTO_KEYS.prod;
+
+L.tileLayer(`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`, {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors | Данни: <a href="https://data.egov.bg/organisation/dataset/b56288b6-25aa-4049-9aa6-de2cd4cdabf8" target="_blank">Портал за отворени данни (data.egov.bg)</a>, собствени изчисления'
 }).addTo(map);
 
